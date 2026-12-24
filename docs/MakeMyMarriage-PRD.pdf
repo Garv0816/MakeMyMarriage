@@ -1,0 +1,264 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 6 /Kids [6 0 R 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R] >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Times-Bold >>
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 2703 >>
+stream
+0.60 0.23 0.34 rg 44 792 14 14 re f
+0.15 0.16 0.23 rg BT /F2 13 Tf 67 794 Td (MakeMyMarriage) Tj ET
+0.60 0.23 0.34 rg BT /F2 9 Tf 398 795 Td (PRODUCT BRIEF    /    V1.0) Tj ET
+0.15 0.16 0.23 rg BT /F3 32 Tf 44 735 Td (Product requirements) Tj ET
+0.15 0.16 0.23 rg BT /F1 11.5 Tf 44 702 Td (MakeMyMarriage helps Indian families coordinate ceremonies, invite the right people ) Tj ET
+0.15 0.16 0.23 rg BT /F1 11.5 Tf 44 685 Td (and preserve wedding memories. The first release is a free, English-language website. ) Tj ET
+0.94 0.94 0.96 rg 44 59 507 1 re f
+0.60 0.23 0.34 rg BT /F2 9 Tf 44 40 Td (PRODUCT REQUIREMENTS     /     PERSONAL PROJECT) Tj ET
+0.15 0.16 0.23 rg BT /F2 10 Tf 515 40 Td (01 / 06) Tj ET
+0.60 0.23 0.34 rg BT /F2 14 Tf 44 635 Td (01    Who uses it) Tj ET
+0.15 0.16 0.23 rg BT /F1 11.5 Tf 44 614 Td (Family members plan together from a responsive dashboard. Guests open a personal link ) Tj ET
+0.15 0.16 0.23 rg BT /F1 11.5 Tf 44 597 Td (on their phone to check ceremonies, reply and share photographs without an account. ) Tj ET
+0.60 0.23 0.34 rg BT /F2 14 Tf 44 524 Td (02    Planning limits) Tj ET
+0.15 0.16 0.23 rg BT /F1 11.5 Tf 44 503 Td (Design for 1 to 10 weddings. Each wedding supports up to 20 organizers, 30 events, ) Tj ET
+0.15 0.16 0.23 rg BT /F1 11.5 Tf 44 486 Td (500 guests and 500 MB of media. An owner can have one active wedding and help ) Tj ET
+0.15 0.16 0.23 rg BT /F1 11.5 Tf 44 469 Td (organize others. ) Tj ET
+0.60 0.23 0.34 rg BT /F2 14 Tf 44 413 Td (03    How the experience should feel) Tj ET
+0.15 0.16 0.23 rg BT /F1 11.5 Tf 44 392 Td (Use a minimal pastel design. Keep the organizer dashboard consistent across weddings. ) Tj ET
+0.15 0.16 0.23 rg BT /F1 11.5 Tf 44 375 Td (Apply the chosen wedding theme to invitations and guest pages. Owners can disable ) Tj ET
+0.15 0.16 0.23 rg BT /F1 11.5 Tf 44 358 Td (optional modules without losing records. ) Tj ET
+0.60 0.23 0.34 rg BT /F2 14 Tf 44 302 Td (04    Scope boundaries) Tj ET
+0.15 0.16 0.23 rg BT /F1 11.5 Tf 44 281 Td (Exclude accommodation, transport, a vendor marketplace, automatic WhatsApp delivery, ) Tj ET
+0.15 0.16 0.23 rg BT /F1 11.5 Tf 44 264 Td (native apps and payment collection. Families record payments made elsewhere. A future ) Tj ET
+0.15 0.16 0.23 rg BT /F1 11.5 Tf 44 247 Td (one-time fee is outside this release. ) Tj ET
+0.88 0.95 0.92 rg 44 92 507 106 re f
+0.15 0.16 0.23 rg BT /F2 10 Tf 58 174 Td (ACCEPTANCE CHECK) Tj ET
+0.15 0.16 0.23 rg BT /F1 11.5 Tf 44 149 Td (A family can start without a date, invite guests to selected ceremonies, track ) Tj ET
+0.15 0.16 0.23 rg BT /F1 11.5 Tf 44 132 Td (replies and later retrieve receipts and photo albums from the same wedding. ) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 9 0 R >>
+endobj
+9 0 obj
+<< /Length 2813 >>
+stream
+0.60 0.23 0.34 rg 44 792 14 14 re f
+0.15 0.16 0.23 rg BT /F2 13 Tf 67 794 Td (MakeMyMarriage) Tj ET
+0.60 0.23 0.34 rg BT /F2 9 Tf 398 795 Td (PRODUCT BRIEF    /    V1.0) Tj ET
+0.15 0.16 0.23 rg BT /F3 32 Tf 44 735 Td (Accounts and permissions) Tj ET
+0.15 0.16 0.23 rg BT /F1 11.5 Tf 44 702 Td (An account identifies a person. Each wedding separately determines their role, family ) Tj ET
+0.15 0.16 0.23 rg BT /F1 11.5 Tf 44 685 Td (association, event assignments and access expiry. ) Tj ET
+0.94 0.94 0.96 rg 44 59 507 1 re f
+0.60 0.23 0.34 rg BT /F2 9 Tf 44 40 Td (PRODUCT REQUIREMENTS     /     PERSONAL PROJECT) Tj ET
+0.15 0.16 0.23 rg BT /F2 10 Tf 515 40 Td (02 / 06) Tj ET
+0.60 0.23 0.34 rg BT /F2 14 Tf 44 635 Td (Sign-in and navigation) Tj ET
+0.15 0.16 0.23 rg BT /F1 11.5 Tf 44 614 Td (Support Google and phone OTP. Require a verified phone number for organizers. With ) Tj ET
+0.15 0.16 0.23 rg BT /F1 11.5 Tf 44 597 Td (one active wedding, open its dashboard. With several, show My Weddings. New users can ) Tj ET
+0.15 0.16 0.23 rg BT /F1 11.5 Tf 44 580 Td (create or join. Provide profile editing and logout. ) Tj ET
+0.60 0.23 0.34 rg BT /F2 14 Tf 44 524 Td (Joining the team) Tj ET
+0.15 0.16 0.23 rg BT /F1 11.5 Tf 44 503 Td (Owners and co-owners invite organizers by verified email. Links expire after seven ) Tj ET
+0.15 0.16 0.23 rg BT /F1 11.5 Tf 44 486 Td (days and can be revoked. Support multiple co-owners. Roles include Owner, Co-owner, ) Tj ET
+0.15 0.16 0.23 rg BT /F1 11.5 Tf 44 469 Td (Organizer, Finance Manager and Photographer. ) Tj ET
+0.60 0.23 0.34 rg BT /F2 14 Tf 44 413 Td (Permission levels) Tj ET
+0.15 0.16 0.23 rg BT /F1 11.5 Tf 44 392 Td (Set No access, View, Edit or Manage per module. The owner configures event ) Tj ET
+0.15 0.16 0.23 rg BT /F1 11.5 Tf 44 375 Td (restrictions per organizer. Allow temporary access. Removal or expiry ends access ) Tj ET
+0.15 0.16 0.23 rg BT /F1 11.5 Tf 44 358 Td (immediately. Activity logs follow the same visibility rules. ) Tj ET
+0.60 0.23 0.34 rg BT /F2 14 Tf 44 302 Td (Family privacy and ownership) Tj ET
+0.15 0.16 0.23 rg BT /F1 11.5 Tf 44 281 Td (Share counts across families. Even the owner needs explicit permission for the other ) Tj ET
+0.15 0.16 0.23 rg BT /F1 11.5 Tf 44 264 Td (family's private records. Ownership transfer requires acceptance. Before deleting an ) Tj ET
+0.15 0.16 0.23 rg BT /F1 11.5 Tf 44 247 Td (account, transfer or explicitly delete owned weddings. ) Tj ET
+0.88 0.95 0.92 rg 44 92 507 106 re f
+0.15 0.16 0.23 rg BT /F2 10 Tf 58 174 Td (ACCEPTANCE CHECK) Tj ET
+0.15 0.16 0.23 rg BT /F1 11.5 Tf 44 149 Td (A bride-side owner sees the groom-side attendance count but cannot read private guest ) Tj ET
+0.15 0.16 0.23 rg BT /F1 11.5 Tf 44 132 Td (names in a list, export or activity log without permission. ) Tj ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 11 0 R >>
+endobj
+11 0 obj
+<< /Length 2918 >>
+stream
+0.60 0.23 0.34 rg 44 792 14 14 re f
+0.15 0.16 0.23 rg BT /F2 13 Tf 67 794 Td (MakeMyMarriage) Tj ET
+0.60 0.23 0.34 rg BT /F2 9 Tf 398 795 Td (PRODUCT BRIEF    /    V1.0) Tj ET
+0.15 0.16 0.23 rg BT /F3 32 Tf 44 735 Td (Wedding and event planning) Tj ET
+0.15 0.16 0.23 rg BT /F1 11.5 Tf 44 702 Td (Autosave setup drafts. Require both names, the creator's relationship and family ) Tj ET
+0.15 0.16 0.23 rg BT /F1 11.5 Tf 44 685 Td (side. Allow the date, venue, photographs, hashtag and budget to be completed later. ) Tj ET
+0.94 0.94 0.96 rg 44 59 507 1 re f
+0.60 0.23 0.34 rg BT /F2 9 Tf 44 40 Td (PRODUCT REQUIREMENTS     /     PERSONAL PROJECT) Tj ET
+0.15 0.16 0.23 rg BT /F2 10 Tf 515 40 Td (03 / 06) Tj ET
+0.60 0.23 0.34 rg BT /F2 14 Tf 44 635 Td (Wedding lifecycle) Tj ET
+0.15 0.16 0.23 rg BT /F1 11.5 Tf 44 614 Td (The owner controls budget visibility and confirms suggested status changes. Preview ) Tj ET
+0.15 0.16 0.23 rg BT /F1 11.5 Tf 44 597 Td (affected events and deadlines before shifting dates. Keep dates unchanged if the ) Tj ET
+0.15 0.16 0.23 rg BT /F1 11.5 Tf 44 580 Td (owner declines. Hide countdowns until dates are known. ) Tj ET
+0.60 0.23 0.34 rg BT /F2 14 Tf 44 524 Td (Ceremony setup) Tj ET
+0.15 0.16 0.23 rg BT /F1 11.5 Tf 44 503 Td (Require event name, type and family. Offer custom, joint and separate ceremonies, ) Tj ET
+0.15 0.16 0.23 rg BT /F1 11.5 Tf 44 486 Td (including two Haldis. The main wedding ceremony is optional. Duplicate selected ) Tj ET
+0.15 0.16 0.23 rg BT /F1 11.5 Tf 44 469 Td (details without copying payments, RSVPs or photos. ) Tj ET
+0.60 0.23 0.34 rg BT /F2 14 Tf 44 413 Td (Publishing and scheduling) Tj ET
+0.15 0.16 0.23 rg BT /F1 11.5 Tf 44 392 Td (Save drafts or publish to invited guests. Reuse venues and include directions, ) Tj ET
+0.15 0.16 0.23 rg BT /F1 11.5 Tf 44 375 Td (overnight times, cover photos, colors and dress references. Warn about shared ) Tj ET
+0.15 0.16 0.23 rg BT /F1 11.5 Tf 44 358 Td (resources and capacity overruns without blocking plans. ) Tj ET
+0.60 0.23 0.34 rg BT /F2 14 Tf 44 302 Td (Tasks and calendar) Tj ET
+0.15 0.16 0.23 rg BT /F1 11.5 Tf 44 281 Td (Offer editable checklists, assignments, priorities, subtasks, comments and due dates. ) Tj ET
+0.15 0.16 0.23 rg BT /F1 11.5 Tf 44 264 Td (Show events, appointments and deadlines together. Choose which timeline items guests ) Tj ET
+0.15 0.16 0.23 rg BT /F1 11.5 Tf 44 247 Td (see. Suggest completion for organizer confirmation. ) Tj ET
+0.88 0.95 0.92 rg 44 92 507 106 re f
+0.15 0.16 0.23 rg BT /F2 10 Tf 58 174 Td (ACCEPTANCE CHECK) Tj ET
+0.15 0.16 0.23 rg BT /F1 11.5 Tf 44 149 Td (Two Haldis can run at once. Assigning the same photographer to both raises a warning. ) Tj ET
+0.15 0.16 0.23 rg BT /F1 11.5 Tf 44 132 Td (Cancelling a published ceremony leaves a Cancelled label on affected invitations and ) Tj ET
+0.15 0.16 0.23 rg BT /F1 11.5 Tf 44 115 Td (stops RSVPs. ) Tj ET
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 13 0 R >>
+endobj
+13 0 obj
+<< /Length 2915 >>
+stream
+0.60 0.23 0.34 rg 44 792 14 14 re f
+0.15 0.16 0.23 rg BT /F2 13 Tf 67 794 Td (MakeMyMarriage) Tj ET
+0.60 0.23 0.34 rg BT /F2 9 Tf 398 795 Td (PRODUCT BRIEF    /    V1.0) Tj ET
+0.15 0.16 0.23 rg BT /F3 32 Tf 44 735 Td (Invitations and attendance) Tj ET
+0.15 0.16 0.23 rg BT /F1 11.5 Tf 44 702 Td (One family invitation covers the same ceremonies for all its members. The family can ) Tj ET
+0.15 0.16 0.23 rg BT /F1 11.5 Tf 44 685 Td (report a different attendance count for each ceremony. ) Tj ET
+0.94 0.94 0.96 rg 44 59 507 1 re f
+0.60 0.23 0.34 rg BT /F2 9 Tf 44 40 Td (PRODUCT REQUIREMENTS     /     PERSONAL PROJECT) Tj ET
+0.15 0.16 0.23 rg BT /F2 10 Tf 515 40 Td (04 / 06) Tj ET
+0.60 0.23 0.34 rg BT /F2 14 Tf 44 635 Td (Guest directory) Tj ET
+0.15 0.16 0.23 rg BT /F1 11.5 Tf 44 614 Td (Add individuals or families with contact, side, party size, dietary preferences and ) Tj ET
+0.15 0.16 0.23 rg BT /F1 11.5 Tf 44 597 Td (tags. Guest phone numbers are optional. Support search, filters, exports and bulk ) Tj ET
+0.15 0.16 0.23 rg BT /F1 11.5 Tf 44 580 Td (event assignment. Preview Excel imports and flag duplicates. ) Tj ET
+0.60 0.23 0.34 rg BT /F2 14 Tf 44 524 Td (Personalized links) Tj ET
+0.15 0.16 0.23 rg BT /F1 11.5 Tf 44 503 Td (Offer editable templates, custom covers, preview, QR codes and optional PINs. Use ) Tj ET
+0.15 0.16 0.23 rg BT /F1 11.5 Tf 44 486 Td (unique revocable links only. Show invited ceremonies, maps, contacts and dress codes. ) Tj ET
+0.15 0.16 0.23 rg BT /F1 11.5 Tf 44 469 Td (Organizers manually share prepared WhatsApp messages. ) Tj ET
+0.60 0.23 0.34 rg BT /F2 14 Tf 44 413 Td (Responses and capacity) Tj ET
+0.15 0.16 0.23 rg BT /F1 11.5 Tf 44 392 Td (Track pending, attending, maybe and declined by event. Limit responses to party size ) Tj ET
+0.15 0.16 0.23 rg BT /F1 11.5 Tf 44 375 Td (plus organizer-approved extras. Allow revisions before the deadline and organizer ) Tj ET
+0.15 0.16 0.23 rg BT /F1 11.5 Tf 44 358 Td (corrections. Separate confirmed meals from tentative counts. ) Tj ET
+0.60 0.23 0.34 rg BT /F2 14 Tf 44 302 Td (Updates and reminders) Tj ET
+0.15 0.16 0.23 rg BT /F1 11.5 Tf 44 281 Td (Refresh dashboard counts periodically. Show upcoming ceremonies, replies, tasks, ) Tj ET
+0.15 0.16 0.23 rg BT /F1 11.5 Tf 44 264 Td (spending and storage within access limits. Provide in-app reminders and prepare ) Tj ET
+0.15 0.16 0.23 rg BT /F1 11.5 Tf 44 247 Td (targeted WhatsApp announcements for manual sending. ) Tj ET
+0.88 0.95 0.92 rg 44 92 507 106 re f
+0.15 0.16 0.23 rg BT /F2 10 Tf 58 174 Td (ACCEPTANCE CHECK) Tj ET
+0.15 0.16 0.23 rg BT /F1 11.5 Tf 44 149 Td (A family of five with one extra place can confirm three for Haldi and six for ) Tj ET
+0.15 0.16 0.23 rg BT /F1 11.5 Tf 44 132 Td (Reception. Reject seven. Changing Reception to four reduces its total by two and ) Tj ET
+0.15 0.16 0.23 rg BT /F1 11.5 Tf 44 115 Td (leaves Haldi unchanged. ) Tj ET
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 15 0 R >>
+endobj
+15 0 obj
+<< /Length 2711 >>
+stream
+0.60 0.23 0.34 rg 44 792 14 14 re f
+0.15 0.16 0.23 rg BT /F2 13 Tf 67 794 Td (MakeMyMarriage) Tj ET
+0.60 0.23 0.34 rg BT /F2 9 Tf 398 795 Td (PRODUCT BRIEF    /    V1.0) Tj ET
+0.15 0.16 0.23 rg BT /F3 32 Tf 44 735 Td (Spending and vendors) Tj ET
+0.15 0.16 0.23 rg BT /F1 11.5 Tf 44 702 Td (Families can see what they agreed to pay, who has contributed and what remains due. ) Tj ET
+0.15 0.16 0.23 rg BT /F1 11.5 Tf 44 685 Td (Keep private spending separate from shared wedding costs. ) Tj ET
+0.94 0.94 0.96 rg 44 59 507 1 re f
+0.60 0.23 0.34 rg BT /F2 9 Tf 44 40 Td (PRODUCT REQUIREMENTS     /     PERSONAL PROJECT) Tj ET
+0.15 0.16 0.23 rg BT /F2 10 Tf 515 40 Td (05 / 06) Tj ET
+0.60 0.23 0.34 rg BT /F2 14 Tf 44 635 Td (Budgets and reports) Tj ET
+0.15 0.16 0.23 rg BT /F1 11.5 Tf 44 614 Td (Set wedding, category and event budgets. Show planned costs, actual payments and ) Tj ET
+0.15 0.16 0.23 rg BT /F1 11.5 Tf 44 597 Td (balances separately. Flag overruns. Export financial reports within the viewer's ) Tj ET
+0.15 0.16 0.23 rg BT /F1 11.5 Tf 44 580 Td (permissions. ) Tj ET
+0.60 0.23 0.34 rg BT /F2 14 Tf 44 524 Td (Vendor records) Tj ET
+0.15 0.16 0.23 rg BT /F1 11.5 Tf 44 503 Td (Add vendors manually with contact details, category, assigned ceremonies, booking ) Tj ET
+0.15 0.16 0.23 rg BT /F1 11.5 Tf 44 486 Td (status, agreed price, contracts and notes. Attach receipts to payments and schedule ) Tj ET
+0.15 0.16 0.23 rg BT /F1 11.5 Tf 44 469 Td (reminders for outstanding dues. ) Tj ET
+0.60 0.23 0.34 rg BT /F2 14 Tf 44 413 Td (Optional payment splits) Tj ET
+0.15 0.16 0.23 rg BT /F1 11.5 Tf 44 392 Td (Default to a single payer. Allow custom amounts for several organizers or families. ) Tj ET
+0.15 0.16 0.23 rg BT /F1 11.5 Tf 44 375 Td (Track planned shares separately from payments. Count vendor payments once and flag ) Tj ET
+0.15 0.16 0.23 rg BT /F1 11.5 Tf 44 358 Td (any unallocated amount. ) Tj ET
+0.60 0.23 0.34 rg BT /F2 14 Tf 44 302 Td (Shagun and gifts) Tj ET
+0.15 0.16 0.23 rg BT /F1 11.5 Tf 44 281 Td (Restrict the gift register to authorized family members. Link a guest or family to ) Tj ET
+0.15 0.16 0.23 rg BT /F1 11.5 Tf 44 264 Td (cash or a physical gift. Record the recipient, family side and thank-you status. ) Tj ET
+0.15 0.16 0.23 rg BT /F1 11.5 Tf 44 247 Td (Allow permission-controlled exports. ) Tj ET
+0.88 0.95 0.92 rg 44 92 507 106 re f
+0.15 0.16 0.23 rg BT /F2 10 Tf 58 174 Td (ACCEPTANCE CHECK) Tj ET
+0.15 0.16 0.23 rg BT /F1 11.5 Tf 44 149 Td (For a venue bill of INR 500,000, allocate INR 300,000 and INR 200,000. If each family ) Tj ET
+0.15 0.16 0.23 rg BT /F1 11.5 Tf 44 132 Td (pays INR 100,000, show INR 200,000 paid and INR 300,000 due against one bill. ) Tj ET
+endstream
+endobj
+16 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 17 0 R >>
+endobj
+17 0 obj
+<< /Length 2808 >>
+stream
+0.60 0.23 0.34 rg 44 792 14 14 re f
+0.15 0.16 0.23 rg BT /F2 13 Tf 67 794 Td (MakeMyMarriage) Tj ET
+0.60 0.23 0.34 rg BT /F2 9 Tf 398 795 Td (PRODUCT BRIEF    /    V1.0) Tj ET
+0.15 0.16 0.23 rg BT /F3 32 Tf 44 735 Td (Memories and recovery) Tj ET
+0.15 0.16 0.23 rg BT /F1 11.5 Tf 44 702 Td (Archiving preserves the wedding. Families can revisit photographs, wishes, receipts ) Tj ET
+0.15 0.16 0.23 rg BT /F1 11.5 Tf 44 685 Td (and reports after the ceremonies end. ) Tj ET
+0.94 0.94 0.96 rg 44 59 507 1 re f
+0.60 0.23 0.34 rg BT /F2 9 Tf 44 40 Td (PRODUCT REQUIREMENTS     /     PERSONAL PROJECT) Tj ET
+0.15 0.16 0.23 rg BT /F2 10 Tf 515 40 Td (06 / 06) Tj ET
+0.60 0.23 0.34 rg BT /F2 14 Tf 44 635 Td (Albums and uploads) Tj ET
+0.15 0.16 0.23 rg BT /F1 11.5 Tf 44 614 Td (Set the audience for each album. Organizers and invited guests can upload photos. ) Tj ET
+0.15 0.16 0.23 rg BT /F1 11.5 Tf 44 597 Td (Publish valid uploads immediately. Guests can report photos. Organizers can remove ) Tj ET
+0.15 0.16 0.23 rg BT /F1 11.5 Tf 44 580 Td (them or restrict uploads. Offer photo and album ZIP downloads. ) Tj ET
+0.60 0.23 0.34 rg BT /F2 14 Tf 44 524 Td (Storage and video) Tj ET
+0.15 0.16 0.23 rg BT /F1 11.5 Tf 44 503 Td (Stop uploads that exceed 500 MB and explain how to free space. Preserve existing ) Tj ET
+0.15 0.16 0.23 rg BT /F1 11.5 Tf 44 486 Td (photos. Use external video and livestream links only. Access to a forwarded video ) Tj ET
+0.15 0.16 0.23 rg BT /F1 11.5 Tf 44 469 Td (link depends on the host's sharing settings. ) Tj ET
+0.60 0.23 0.34 rg BT /F2 14 Tf 44 413 Td (Wedding Vault) Tj ET
+0.15 0.16 0.23 rg BT /F1 11.5 Tf 44 392 Td (Preserve guestbook wishes, documents, receipts, guest lists, gift records and reports ) Tj ET
+0.15 0.16 0.23 rg BT /F1 11.5 Tf 44 375 Td (with their access rules. Allow authorized updates to memories, receipts and pending ) Tj ET
+0.15 0.16 0.23 rg BT /F1 11.5 Tf 44 358 Td (payments. Owners can reopen an archive within the active limit. ) Tj ET
+0.60 0.23 0.34 rg BT /F2 14 Tf 44 302 Td (Recovery and open decisions) Tj ET
+0.15 0.16 0.23 rg BT /F1 11.5 Tf 44 281 Td (Keep deleted weddings, events, tasks, expenses and guests recoverable for 30 days. ) Tj ET
+0.15 0.16 0.23 rg BT /F1 11.5 Tf 44 264 Td (Before launch, confirm individual image size limits, how thumbnails count toward the ) Tj ET
+0.15 0.16 0.23 rg BT /F1 11.5 Tf 44 247 Td (quota and long-term original photo retention. ) Tj ET
+0.88 0.95 0.92 rg 44 92 507 106 re f
+0.15 0.16 0.23 rg BT /F2 10 Tf 58 174 Td (ACCEPTANCE CHECK) Tj ET
+0.15 0.16 0.23 rg BT /F1 11.5 Tf 44 149 Td (When storage is full, a new upload fails without removing photos. An authorized owner ) Tj ET
+0.15 0.16 0.23 rg BT /F1 11.5 Tf 44 132 Td (can still download an album ZIP and retrieve a receipt after archiving. ) Tj ET
+endstream
+endobj
+xref
+0 18
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000149 00000 n 
+0000000219 00000 n 
+0000000294 00000 n 
+0000000365 00000 n 
+0000000511 00000 n 
+0000003265 00000 n 
+0000003411 00000 n 
+0000006275 00000 n 
+0000006423 00000 n 
+0000009393 00000 n 
+0000009541 00000 n 
+0000012508 00000 n 
+0000012656 00000 n 
+0000015419 00000 n 
+0000015567 00000 n 
+trailer
+<< /Size 18 /Root 1 0 R >>
+startxref
+18427
+%%EOF
