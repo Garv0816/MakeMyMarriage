@@ -7,10 +7,17 @@ export const sideLabels = {
   joint: 'Both Families',
 }
 
+export function allowedSides(memberSide) {
+  if (memberSide === 'bride') return ['bride', 'joint']
+  if (memberSide === 'groom') return ['groom', 'joint']
+  return ['joint']
+}
+
 export const sideBadgeClass = (side) =>
-  side === 'groom'
+  'whitespace-nowrap inline-block ' +
+  (side === 'groom'
     ? 'bg-surface-container text-on-surface'
-    : 'bg-primary-container text-on-primary-container'
+    : 'bg-primary-container text-on-primary-container')
 
 export function eventStatusBadge(event) {
   if (event.status === 'cancelled')

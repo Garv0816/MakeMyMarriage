@@ -1,4 +1,4 @@
-// Development-only composition root. Do not load either workspace's .env file.
+// Development-only composition root.
 import express from 'express'
 import { initializeApp } from 'firebase-admin/app'
 import { getAuth } from 'firebase-admin/auth'
@@ -6,11 +6,17 @@ import { createServer } from 'vite'
 import { once } from 'node:events'
 import { createApp } from '../server/src/app.js'
 import { createDatabase } from '../server/src/database/manager.js'
-import { parseConfig } from '../server/src/config.js'
+import { loadConfig, parseConfig } from '../server/src/config.js'
 
-export async function develop() {
+export async function develop({ atlas = false } = {}) {
   if (process.env.NODE_ENV === 'production') throw new Error('Development only')
   const projectId = 'demo-mmm-dev'
+  let mongoUri = 'mongodb://127.0.0.1:27185/?directConnection=true'
+  if (atlas) {
+    const loaded = loadConfig()
+    if (!loaded.MONGODB_URI) throw new Error('MONGODB_URI is missing in server/.env')
+    mongoUri = loaded.MONGODB_URI
+  }
   Object.assign(process.env, {
     NODE_ENV: 'development',
     FIREBASE_AUTH_EMULATOR_HOST: '127.0.0.1:9098',
@@ -21,7 +27,7 @@ export async function develop() {
     VITE_AUTH_EMULATOR: 'true',
     VITE_API_BASE_URL: '/api/v1',
   })
-  const database = createDatabase('mongodb://127.0.0.1:27185/?directConnection=true', console)
+  const database = createDatabase(mongoUri, console)
   await database.connect()
   const auth = getAuth(initializeApp({ projectId }))
   const apiApp = createApp({
@@ -60,8 +66,12 @@ export async function develop() {
     cacheDir: 'node_modules/.vite-isolated',
   })
   await vite.listen()
-  console.log('Disposable preview at http://localhost:5173/ (email login at /login).')
-  console.log('Ctrl+C discards this session.')
+  console.log(
+    atlas
+      ? 'Atlas-connected dev preview at http://localhost:5173/ (email login at /login, Auth emulator + MongoDB Atlas).'
+      : 'Disposable preview at http://localhost:5173/ (email login at /login).',
+  )
+  console.log(atlas ? 'Ctrl+C stops the preview.' : 'Ctrl+C discards this session.')
   await Promise.race([once(process, 'SIGINT'), once(process, 'SIGTERM')])
   await vite.close()
   server.close()

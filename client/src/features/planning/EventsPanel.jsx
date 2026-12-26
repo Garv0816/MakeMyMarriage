@@ -14,6 +14,7 @@ import { useData, useRequest } from '../weddings/api'
 import {
   Drawer,
   Notice,
+  allowedSides,
   eventStatusBadge,
   formatDate,
   formatShortDate,
@@ -172,6 +173,7 @@ export default function EventsPanel({ d, refresh }) {
   const request = useRequest()
 
   const perm = d.permissions?.events || 'none'
+  const writableSides = allowedSides(d.side)
   const canEdit = d.owner || ['edit', 'manage'].includes(perm)
   const canManage = d.owner || perm === 'manage'
 
@@ -649,10 +651,21 @@ export default function EventsPanel({ d, refresh }) {
               <label className="text-xs font-semibold text-on-surface">
                 Family Side
                 <select className="field" value={side} onChange={(e) => setSide(e.target.value)}>
-                  <option value="joint">Both Families</option>
-                  <option value="bride">Bride’s Side</option>
-                  <option value="groom">Groom’s Side</option>
+                  {writableSides.map((s) => (
+                    <option key={s} value={s}>
+                      {sideLabels[s]}
+                    </option>
+                  ))}
+                  {editing && !writableSides.includes(editing.side) && (
+                    <option value={editing.side}>{sideLabels[editing.side]}</option>
+                  )}
                 </select>
+                {writableSides.length === 1 && (
+                  <span className="mt-1 block font-normal text-on-surface-variant">
+                    Your role is Joint — private family ceremonies require a Bride’s or Groom’s side
+                    organizer.
+                  </span>
+                )}
               </label>
             </div>
 

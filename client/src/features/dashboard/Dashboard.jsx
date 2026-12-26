@@ -25,6 +25,7 @@ import {
   ChevronsUpDown,
 } from 'lucide-react'
 import { useSession } from '../auth/Session'
+import { localDemo } from '../auth/firebase'
 import { useData, useRequest } from '../weddings/api'
 import { Button } from '@/components/ui/button'
 import { BrandMark } from '@/components/common/BrandMark'
@@ -34,6 +35,7 @@ import EventsPanel from '../planning/EventsPanel'
 import CalendarPanel from '../planning/CalendarPanel'
 import TasksPanel from '../planning/TasksPanel'
 import VendorsPanel from '../planning/VendorsPanel'
+import GuestsPanel from '../guests/GuestsPanel'
 import { names, roleNames } from './labels'
 
 const icons = {
@@ -497,7 +499,11 @@ function Workspace({ id, section }) {
             <span className="hidden sm:block">{profile.displayName}</span>
           </Link>
         </header>
-        <main className="mx-auto max-w-7xl space-y-6 px-5 pt-8 pb-28 md:px-8 lg:pb-12">
+        <main
+          className={`mx-auto max-w-7xl space-y-6 px-5 pt-8 md:px-8 lg:pb-12 ${
+            localDemo ? 'pb-36' : 'pb-28'
+          }`}
+        >
           {notice && (
             <p
               role="status"
@@ -530,6 +536,8 @@ function Workspace({ id, section }) {
             <TasksPanel d={d} refresh={refresh} />
           ) : section === 'vendors' ? (
             <VendorsPanel d={d} />
+          ) : section === 'guests' ? (
+            <GuestsPanel d={d} refresh={refresh} />
           ) : section === 'overview' ? (
             <>
               <div>
@@ -579,7 +587,11 @@ function Workspace({ id, section }) {
           )}
         </main>
       </div>
-      <nav className="fixed inset-x-0 bottom-0 z-10 flex items-center justify-around border-t border-outline-variant bg-surface py-2 lg:hidden">
+      <nav
+        className={`fixed inset-x-0 z-10 flex items-center justify-around border-t border-outline-variant bg-surface py-2 lg:hidden ${
+          localDemo ? 'bottom-7' : 'bottom-0'
+        }`}
+      >
         {['overview', 'events', 'guests', 'invitations'].filter(allowed).map((k) => item(k, true))}
         <button
           className="flex min-h-11 flex-col items-center justify-center gap-1 px-2 text-xs font-medium text-on-surface-variant"
