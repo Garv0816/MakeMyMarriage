@@ -25,7 +25,7 @@ import {
   ChevronsUpDown,
 } from 'lucide-react'
 import { useSession } from '../auth/Session'
-import { localDemo } from '../auth/firebase'
+import { useBottomBannerOffset } from '../planning/shared'
 import { useData, useRequest } from '../weddings/api'
 import { Button } from '@/components/ui/button'
 import { BrandMark } from '@/components/common/BrandMark'
@@ -36,6 +36,7 @@ import CalendarPanel from '../planning/CalendarPanel'
 import TasksPanel from '../planning/TasksPanel'
 import VendorsPanel from '../planning/VendorsPanel'
 import GuestsPanel from '../guests/GuestsPanel'
+import InvitationsPanel from '../guests/InvitationsPanel'
 import { names, roleNames } from './labels'
 
 const icons = {
@@ -317,6 +318,7 @@ function Workspace({ id, section }) {
     request = useRequest()
   const [menu, open] = useState(false)
   const [notice, show] = useState(state?.notice)
+  const bannerOffset = useBottomBannerOffset()
   useEffect(() => {
     if (!d?.expiresAt) return
     const remaining = Date.parse(d.expiresAt) - Date.now()
@@ -500,9 +502,8 @@ function Workspace({ id, section }) {
           </Link>
         </header>
         <main
-          className={`mx-auto max-w-7xl space-y-6 px-5 pt-8 md:px-8 lg:pb-12 ${
-            localDemo ? 'pb-36' : 'pb-28'
-          }`}
+          className="mx-auto max-w-7xl space-y-6 px-5 pt-8 md:px-8 lg:pb-12"
+          style={{ paddingBottom: bannerOffset ? 112 + bannerOffset : 112 }}
         >
           {notice && (
             <p
@@ -538,6 +539,8 @@ function Workspace({ id, section }) {
             <VendorsPanel d={d} />
           ) : section === 'guests' ? (
             <GuestsPanel d={d} refresh={refresh} />
+          ) : section === 'invitations' ? (
+            <InvitationsPanel d={d} refresh={refresh} />
           ) : section === 'overview' ? (
             <>
               <div>
@@ -588,9 +591,8 @@ function Workspace({ id, section }) {
         </main>
       </div>
       <nav
-        className={`fixed inset-x-0 z-10 flex items-center justify-around border-t border-outline-variant bg-surface py-2 lg:hidden ${
-          localDemo ? 'bottom-7' : 'bottom-0'
-        }`}
+        className="fixed inset-x-0 z-10 flex items-center justify-around border-t border-outline-variant bg-surface py-2 lg:hidden"
+        style={{ bottom: bannerOffset }}
       >
         {['overview', 'events', 'guests', 'invitations'].filter(allowed).map((k) => item(k, true))}
         <button

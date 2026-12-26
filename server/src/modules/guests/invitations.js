@@ -45,6 +45,7 @@ function view(row) {
     coverKey,
     deadline,
     revision,
+    hasPin: Boolean(row.pinHash),
     uploadsEnabled: row.uploadsEnabled !== false,
   }
 }

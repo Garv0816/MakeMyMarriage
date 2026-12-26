@@ -14,6 +14,7 @@ const WeddingEntry = screen('Entry'),
   Setup = screen('Setup'),
   Join = screen('Join')
 const Wedding = lazy(() => import('./features/dashboard/Dashboard'))
+const GuestInvite = lazy(() => import('./features/guests/GuestInvitePage'))
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
@@ -26,6 +27,7 @@ createRoot(document.getElementById('root')).render(
               <Route path="/login" element={<SignIn />} />
               <Route path="/register" element={<SignIn register />} />
               <Route path="/join" element={<Join />} />
+              <Route path="/guest" element={<GuestInvite />} />
               <Route element={<Gate />}>
                 <Route path="/profile" element={<Profile />} />
                 <Route path="/verify-email" element={<SignIn verify />} />

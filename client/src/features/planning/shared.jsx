@@ -1,5 +1,42 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { X } from 'lucide-react'
+
+// Dynamically measures the Firebase Auth emulator warning banner (if present in this tab)
+// so fixed bottom bars never overlap it at narrow mobile widths. Returns 0 in production.
+export function useBottomBannerOffset() {
+  const [offset, setOffset] = useState(0)
+  useEffect(() => {
+    let resizeObserver = null
+    const measure = () => {
+      const el = document.querySelector('.firebase-emulator-warning')
+      if (!el) {
+        setOffset(0)
+        return
+      }
+      const rect = el.getBoundingClientRect()
+      setOffset(rect.height > 0 ? Math.ceil(rect.height) : 0)
+    }
+    const attach = () => {
+      resizeObserver?.disconnect()
+      const el = document.querySelector('.firebase-emulator-warning')
+      if (el && typeof ResizeObserver !== 'undefined') {
+        resizeObserver = new ResizeObserver(measure)
+        resizeObserver.observe(el)
+      }
+      measure()
+    }
+    attach()
+    const mutationObserver = new MutationObserver(attach)
+    mutationObserver.observe(document.body, { childList: true, subtree: true })
+    window.addEventListener('resize', measure)
+    return () => {
+      resizeObserver?.disconnect()
+      mutationObserver.disconnect()
+      window.removeEventListener('resize', measure)
+    }
+  }, [])
+  return offset
+}
 
 export const sideLabels = {
   bride: "Bride's Side",
