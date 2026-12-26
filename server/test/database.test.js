@@ -14,8 +14,11 @@ test('environment accepts Atlas and blank optional values, reports only invalid 
   assert.equal(config.MONGODB_URI, uri)
   assert.equal(config.PORT, 4000)
   assert.equal(config.REDIS_URL, undefined)
-  assert.throws(() => parseConfig({ MONGODB_URI: 'secret', PORT: '0', CLIENT_ORIGIN: 'https://example.org/path' }),
-    { message: 'Invalid environment variables: PORT, CLIENT_ORIGIN, MONGODB_URI' })
+  assert.throws(
+    () =>
+      parseConfig({ MONGODB_URI: 'secret', PORT: '0', CLIENT_ORIGIN: 'https://example.org/path' }),
+    { message: 'Invalid environment variables: PORT, CLIENT_ORIGIN, MONGODB_URI' },
+  )
 })
 
 test('missing URI allows startup but database access fails closed', async () => {
@@ -25,7 +28,7 @@ test('missing URI allows startup but database access fails closed', async () => 
   await db.close()
 })
 
-test('one master pool, directory lookup per call, cached isolated Mongoose handles', async t => {
+test('one master pool, directory lookup per call, cached isolated Mongoose handles', async (t) => {
   const master = mongoose.createConnection()
   t.after(() => master.destroy())
   let opens = 0
@@ -41,14 +44,18 @@ test('one master pool, directory lookup per call, cached isolated Mongoose handl
     },
     collection(name) {
       assert.equal(name, 'weddings')
-      return { findOne(filter) {
-        assert.equal(filter._id.toString(), id)
-        assert.equal(filter.deletedAt, null)
-        return record
-      } }
+      return {
+        findOne(filter) {
+          assert.equal(filter._id.toString(), id)
+          assert.equal(filter.deletedAt, null)
+          return record
+        },
+      }
     },
     useDb: master.useDb.bind(master),
-    destroy() { closes++ }
+    destroy() {
+      closes++
+    },
   }
   const db = createDatabase('mongodb://localhost', logger, () => connection)
   await Promise.all([db.connect(), db.connect()])
@@ -70,4 +77,10 @@ test('one master pool, directory lookup per call, cached isolated Mongoose handl
   await Promise.all([db.close(), db.close()])
   assert.equal(closes, 1)
   assert.throws(db.master, { status: 503 })
+})
+
+test('accept the Vite origin and reject non-HTTP origins', () => {
+  const CLIENT_ORIGIN = 'http://localhost:5173'
+  assert.equal(parseConfig({ CLIENT_ORIGIN }).CLIENT_ORIGIN, CLIENT_ORIGIN)
+  assert.throws(() => parseConfig({ CLIENT_ORIGIN: 'ftp://example.org' }))
 })

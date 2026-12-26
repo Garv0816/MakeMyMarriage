@@ -1,17 +1,16 @@
 import { loadConfig } from './config.js'
-import { Worker } from 'bullmq'
-import Redis from 'ioredis'
+import { createDatabase } from './database/manager.js'
+import { privateStorage } from './integrations/s3/private.js'
+import { startJobs } from './queues/jobs.js'
 
-const { REDIS_URL } = loadConfig()
-if (!REDIS_URL) throw new Error('Set REDIS_URL in server/.env before starting the optional worker')
-const connection = new Redis(REDIS_URL, { maxRetriesPerRequest: null })
-const worker = new Worker('mmm-smoke', async job => {
-  if (job.name !== 'ping') throw new Error('Unsupported job')
-  return 'pong'
-}, { connection })
-worker.on('error', () => console.error('Worker error'))
-for (const signal of ['SIGTERM', 'SIGINT']) process.once(signal, async () => {
-  await worker.close()
-  await connection.quit()
-})
-
+const { REDIS_URL, MONGODB_URI } = loadConfig()
+if (!REDIS_URL || !MONGODB_URI)
+  throw new Error('Set REDIS_URL and MONGODB_URI before starting the worker.')
+const database = createDatabase(MONGODB_URI, console)
+await database.connect()
+const close = startJobs(database, privateStorage(), REDIS_URL)
+for (const signal of ['SIGTERM', 'SIGINT'])
+  process.once(signal, async () => {
+    await close()
+    await database.close()
+  })

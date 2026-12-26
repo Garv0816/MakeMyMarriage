@@ -5,14 +5,27 @@
     "server"
   ],
   "scripts": {
-    "dev": "concurrently -k -n web,api \"npm run dev -w client\" \"npm run dev -w server\"",
+    "test:isolated": "node tests/isolated.mjs",
+    "dev": "node tests/isolated.mjs --dev",
+    "dev:configured": "concurrently -k -n web,api \"npm run dev -w client\" \"npm run dev -w server\"",
     "build": "npm run build -w client",
     "test": "npm test -w server",
     "start": "npm start -w server",
-    "worker": "npm run worker -w server"
+    "worker": "npm run worker -w server",
+    "lint": "eslint .",
+    "db:check": "node server/src/database/check.js",
+    "format": "prettier --write client/src server/src server/test tests eslint.config.js client/vite.config.js client/health.spec.js playwright.config.js dev-http.js",
+    "format:check": "prettier --check client/src server/src server/test tests eslint.config.js client/vite.config.js client/health.spec.js playwright.config.js dev-http.js",
+    "test:browser": "playwright test",
+    "dev:http": "node dev-http.js",
+    "test:auth": "node tests/auth.mjs"
   },
   "devDependencies": {
-    "concurrently": "10.1.0"
+    "@eslint/js": "10.0.1",
+    "concurrently": "10.1.0",
+    "eslint": "10.17.0",
+    "globals": "17.15.1",
+    "prettier": "3.10.3"
   },
   "private": true,
   "type": "module",

@@ -17,14 +17,23 @@ export class ApiError extends Error {
 function publicError(err) {
   if (err instanceof ApiError) return err
   if (err instanceof ZodError) {
-    return new ApiError(422, 'VALIDATION_ERROR', 'Invalid input', err.issues[0]?.path.join('.') || undefined)
+    return new ApiError(
+      422,
+      'VALIDATION_ERROR',
+      'Invalid input',
+      err.issues[0]?.path.join('.') || undefined,
+    )
   }
   switch (err?.type) {
-    case 'entity.parse.failed': return new ApiError(400, 'INVALID_JSON', 'Malformed JSON')
-    case 'entity.too.large': return new ApiError(413, 'PAYLOAD_TOO_LARGE', 'Request body too large')
+    case 'entity.parse.failed':
+      return new ApiError(400, 'INVALID_JSON', 'Malformed JSON')
+    case 'entity.too.large':
+      return new ApiError(413, 'PAYLOAD_TOO_LARGE', 'Request body too large')
     case 'charset.unsupported':
-    case 'encoding.unsupported': return new ApiError(415, 'UNSUPPORTED_ENCODING', 'Unsupported encoding')
-    default: return new ApiError(500, 'INTERNAL_ERROR', 'Request failed')
+    case 'encoding.unsupported':
+      return new ApiError(415, 'UNSUPPORTED_ENCODING', 'Unsupported encoding')
+    default:
+      return new ApiError(500, 'INTERNAL_ERROR', 'Request failed')
   }
 }
 
@@ -32,5 +41,6 @@ export function handleError(err, req, res, next) {
   if (res.headersSent) return next(err)
   const { status, code, message, field } = publicError(err)
   res.locals.errorCode = code
-  res.status(status).json({ error: { code, message, field, requestId: req.id } })
+  res.set('Cache-Control', 'private, no-store')
+  res.status(status).json({ error: { code, message, field: field ?? null, requestId: req.id } })
 }

@@ -13,22 +13,31 @@ const logger = pino({ level: 'silent' })
 
 test('request ID correlates safe JSON and Pino output without credentials', async () => {
   const lines = []
-  const app = createApp({ logger: pino({}, { write: line => lines.push(line) }) })
-  const res = await request(app).post('/secret?token=secret').set('Authorization', 'Bearer secret')
-    .type('json').send('{"secret":').expect(400)
+  const app = createApp({ logger: pino({}, { write: (line) => lines.push(line) }) })
+  const res = await request(app)
+    .post('/secret?token=secret')
+    .set('Authorization', 'Bearer secret')
+    .type('json')
+    .send('{"secret":')
+    .expect(400)
   const log = JSON.parse(lines[0])
   assert.ok(log.requestId)
   assert.equal(log.requestId, res.headers['x-request-id'])
   assert.equal(res.body.error.requestId, log.requestId)
   assert.equal(log.code, 'INVALID_JSON')
   assert.doesNotMatch(lines.join('') + res.text, /secret/)
-  await request(app).post('/').send({ large: 'a'.repeat(102400) }).expect(413)
+  await request(app)
+    .post('/')
+    .send({ large: 'a'.repeat(102400) })
+    .expect(413)
 })
 
 test('Express forwards async errors and reports field paths safely', async () => {
   const app = express()
   app.use(requestLogger(logger))
-  app.get('/fail', async () => { throw new Error('secret') })
+  app.get('/fail', async () => {
+    throw new Error('secret')
+  })
   app.get('/validate', async () => z.object({ name: z.string() }).parse({}))
   app.get('/created', (req, res) => sendData(res, {}, { status: 201, location: '/1' }))
   app.use(handleError)
@@ -47,11 +56,23 @@ test('shutdown drains HTTP before closing the database once', async () => {
     res.on('finish', () => events.push('finish'))
     started.resolve(() => res.end('ok'))
   })
-  const { server, shutdown } = await startServer(app, 0, {
-    connect() { events.push('connect') },
-    close() { events.push('close') }
-  }, logger)
-  const response = request(server).get('/').expect(200).then(res => res.text)
+  const { server, shutdown } = await startServer(
+    app,
+    0,
+    {
+      connect() {
+        events.push('connect')
+      },
+      close() {
+        events.push('close')
+      },
+    },
+    logger,
+  )
+  const response = request(server)
+    .get('/')
+    .expect(200)
+    .then((res) => res.text)
   const finish = await started.promise
   const stopping = shutdown()
   assert.equal(server.listening, false)
@@ -63,9 +84,21 @@ test('shutdown drains HTTP before closing the database once', async () => {
 
 test('failed startup closes the connection', async () => {
   let closed = false
-  await assert.rejects(startServer(express(), 0, {
-    async connect() { throw new Error('offline') },
-    close() { closed = true }
-  }, logger), /offline/)
+  await assert.rejects(
+    startServer(
+      express(),
+      0,
+      {
+        async connect() {
+          throw new Error('offline')
+        },
+        close() {
+          closed = true
+        },
+      },
+      logger,
+    ),
+    /offline/,
+  )
   assert.ok(closed)
 })

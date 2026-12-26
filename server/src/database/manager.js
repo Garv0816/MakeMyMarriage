@@ -24,7 +24,9 @@ export function createDatabase(uri, logger, createConnection = () => mongoose.cr
         if (!closing) logger.warn('MongoDB disconnected')
       })
       opening = connection.openUri(uri, {
-        dbName: 'mmm_master', serverSelectionTimeoutMS: 10000, bufferCommands: false
+        dbName: 'mmm_master',
+        serverSelectionTimeoutMS: 10000,
+        bufferCommands: false,
       })
     }
     await opening
@@ -36,5 +38,5 @@ export function createDatabase(uri, logger, createConnection = () => mongoose.cr
     return closing
   }
 
-  return { connect, master, resolveWedding: id => resolveWedding(master(), id), close }
+  return { connect, master, resolveWedding: (id) => resolveWedding(master(), id), close }
 }

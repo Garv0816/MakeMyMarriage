@@ -8,10 +8,17 @@ export function requestLogger(logger) {
     res.once('close', () => {
       const status = res.writableFinished ? res.statusCode : 499
       const level = status >= 500 ? 'error' : status >= 400 ? 'warn' : 'info'
-      logger[level]({
-        requestId: req.id, method: req.method, route: req.route?.path,
-        status, code: res.locals.errorCode, durationMs: Math.round(performance.now() - start)
-      }, 'HTTP request')
+      logger[level](
+        {
+          requestId: req.id,
+          method: req.method,
+          route: req.route?.path,
+          status,
+          code: res.locals.errorCode,
+          durationMs: Math.round(performance.now() - start),
+        },
+        'HTTP request',
+      )
     })
     next()
   }

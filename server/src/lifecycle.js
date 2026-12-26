@@ -16,7 +16,7 @@ export async function startServer(app, port, database, logger) {
   async function drain() {
     const timeout = setTimeout(() => server.closeAllConnections(), 10000)
     try {
-      await new Promise((resolve, reject) => server.close(err => err ? reject(err) : resolve()))
+      await new Promise((resolve, reject) => server.close((err) => (err ? reject(err) : resolve())))
     } finally {
       clearTimeout(timeout)
       await database.close()
@@ -24,5 +24,5 @@ export async function startServer(app, port, database, logger) {
   }
 
   let stopping
-  return { server, shutdown: () => stopping ??= drain() }
+  return { server, shutdown: () => (stopping ??= drain()) }
 }

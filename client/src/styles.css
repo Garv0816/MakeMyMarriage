@@ -1,3 +1,80 @@
-@import "tailwindcss";
-body { background: #faf8f3; color: #302d29; font-family: 'Segoe UI', sans-serif; }
-h1, h2 { font-family: Georgia, serif; }
+@import 'tailwindcss';
+@import '@fontsource-variable/manrope';
+@import '@fontsource-variable/cormorant-garamond';
+@import '@fontsource-variable/cormorant-garamond/wght-italic.css';
+
+@theme {
+  --font-sans: 'Manrope Variable', sans-serif;
+  --font-body: 'Manrope Variable', sans-serif;
+  --font-headline: 'Cormorant Garamond Variable', serif;
+
+  /* Stitch: MakeMyMarriage — Quiet Luxury Indian Wedding Platform */
+  --color-background: #faf8f3;
+  --color-foreground: #302d29;
+  --color-primary: #465846;
+  --color-primary-foreground: #faf8f3;
+  --color-on-primary: #faf8f3;
+  --color-primary-hover: #394b3a;
+  --color-primary-container: #dce5d9;
+  --color-on-primary-container: #233424;
+
+  --color-secondary: #dce5d9;
+  --color-on-secondary: #233424;
+  --color-secondary-container: #eaf3e7;
+  --color-on-secondary-container: #233424;
+
+  --color-accent: #b99b68;
+  --color-on-accent: #271900;
+  --color-terracotta: #bd8069;
+  --color-terracotta-container: #f6eae4;
+  --color-on-terracotta-container: #4d2619;
+
+  --color-surface: #faf8f3;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #f2ede4;
+  --color-surface-container: #e9ddcd;
+  --color-surface-container-high: #e0d3c0;
+  --color-on-surface: #302d29;
+  --color-on-surface-variant: #6b645c;
+
+  --color-muted: #f2ede4;
+  --color-border: #e2dcd2;
+  --color-outline: #c8c6c2;
+  --color-outline-variant: #e2dcd2;
+  --color-ring: #465846;
+
+  --color-success: #394b3a;
+  --color-on-success: #faf8f3;
+  --color-success-container: #dce5d9;
+  --color-on-success-container: #233424;
+  --color-warning: #735b2e;
+  --color-on-warning: #faf8f3;
+  --color-warning-container: #f7ecd8;
+  --color-on-warning-container: #412d04;
+  --color-error: #ba1a1a;
+  --color-on-error: #ffffff;
+  --color-error-container: #ffdad6;
+  --color-on-error-container: #410002;
+}
+
+@layer base {
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  body {
+    @apply bg-surface text-on-surface font-sans antialiased;
+  }
+  h1,
+  h2 {
+    @apply font-headline;
+  }
+  details[open] summary .faq-chevron {
+    transform: rotate(180deg);
+  }
+}
+
+.field {
+  @apply mt-1.5 block min-h-11 w-full min-w-0 rounded-lg border border-outline-variant bg-surface-container-lowest px-3.5 py-2.5 text-sm text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none;
+}
