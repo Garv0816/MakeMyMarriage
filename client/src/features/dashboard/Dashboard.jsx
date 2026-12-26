@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { Link, useParams, useLocation, useNavigate } from 'react-router-dom'
 import {
   LayoutDashboard,
@@ -29,15 +29,18 @@ import { useBottomBannerOffset } from '../planning/shared'
 import { useData, useRequest } from '../weddings/api'
 import { Button } from '@/components/ui/button'
 import { BrandMark } from '@/components/common/BrandMark'
-import Team from './Team'
-import SettingsPanel from './Settings'
-import EventsPanel from '../planning/EventsPanel'
-import CalendarPanel from '../planning/CalendarPanel'
-import TasksPanel from '../planning/TasksPanel'
-import VendorsPanel from '../planning/VendorsPanel'
-import GuestsPanel from '../guests/GuestsPanel'
-import InvitationsPanel from '../guests/InvitationsPanel'
 import { names, roleNames } from './labels'
+
+const Team = lazy(() => import('./Team'))
+const SettingsPanel = lazy(() => import('./Settings'))
+const EventsPanel = lazy(() => import('../planning/EventsPanel'))
+const CalendarPanel = lazy(() => import('../planning/CalendarPanel'))
+const TasksPanel = lazy(() => import('../planning/TasksPanel'))
+const VendorsPanel = lazy(() => import('../planning/VendorsPanel'))
+const GuestsPanel = lazy(() => import('../guests/GuestsPanel'))
+const InvitationsPanel = lazy(() => import('../guests/InvitationsPanel'))
+const BudgetPanel = lazy(() => import('../finance/BudgetPanel'))
+const GiftsPanel = lazy(() => import('../finance/GiftsPanel'))
 
 const icons = {
   overview: LayoutDashboard,
@@ -525,22 +528,6 @@ function Workspace({ id, section }) {
             >
               This section is unavailable.
             </p>
-          ) : section === 'team' ? (
-            <Team d={d} refresh={refresh} />
-          ) : section === 'settings' ? (
-            <SettingsPanel d={d} refresh={refresh} />
-          ) : section === 'events' ? (
-            <EventsPanel d={d} refresh={refresh} />
-          ) : section === 'calendar' ? (
-            <CalendarPanel d={d} />
-          ) : section === 'tasks' ? (
-            <TasksPanel d={d} refresh={refresh} />
-          ) : section === 'vendors' ? (
-            <VendorsPanel d={d} />
-          ) : section === 'guests' ? (
-            <GuestsPanel d={d} refresh={refresh} />
-          ) : section === 'invitations' ? (
-            <InvitationsPanel d={d} refresh={refresh} />
           ) : section === 'overview' ? (
             <>
               <div>
@@ -583,6 +570,47 @@ function Workspace({ id, section }) {
               </section>
               <Summary d={d} />
             </>
+          ) : [
+              'team',
+              'settings',
+              'events',
+              'calendar',
+              'tasks',
+              'vendors',
+              'guests',
+              'invitations',
+              'finance',
+              'gifts',
+            ].includes(section) ? (
+            <Suspense
+              fallback={
+                <p role="status" className="text-sm text-on-surface-variant">
+                  Loading section…
+                </p>
+              }
+            >
+              {section === 'team' ? (
+                <Team d={d} refresh={refresh} />
+              ) : section === 'settings' ? (
+                <SettingsPanel d={d} refresh={refresh} />
+              ) : section === 'events' ? (
+                <EventsPanel d={d} refresh={refresh} />
+              ) : section === 'calendar' ? (
+                <CalendarPanel d={d} />
+              ) : section === 'tasks' ? (
+                <TasksPanel d={d} refresh={refresh} />
+              ) : section === 'vendors' ? (
+                <VendorsPanel d={d} />
+              ) : section === 'guests' ? (
+                <GuestsPanel d={d} refresh={refresh} />
+              ) : section === 'invitations' ? (
+                <InvitationsPanel d={d} refresh={refresh} />
+              ) : section === 'finance' ? (
+                <BudgetPanel d={d} refresh={refresh} />
+              ) : (
+                <GiftsPanel d={d} />
+              )}
+            </Suspense>
           ) : (
             <Card title={names[section]}>
               <Empty>This module is not available yet.</Empty>

@@ -60,7 +60,7 @@ function Access({ member, owner, events }) {
               <input
                 className="size-4 rounded border-outline text-primary focus:ring-primary"
                 type="checkbox"
-                name="events"
+                name="eventIds"
                 value={e.id}
                 defaultChecked={member?.eventIds?.includes(e.id)}
               />
@@ -121,7 +121,7 @@ function assignment(form) {
   return {
     role: form.get('role'),
     scope: form.get('scope'),
-    eventIds: form.getAll('events'),
+    eventIds: form.getAll('eventIds'),
     accessExpiresAt: form.get('until') ? new Date(form.get('until')).toISOString() : null,
     ...(form.has('custom')
       ? {

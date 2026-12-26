@@ -7,6 +7,71 @@ import { BrandMark } from '@/components/common/BrandMark'
 import { destination, isOrganizerVerified, useSession } from '../auth/Session'
 import { useRequest, useData } from './api'
 
+function extractGuestToken(raw) {
+  const trimmed = raw.trim()
+  if (!trimmed) return ''
+  const hashIdx = trimmed.indexOf('#')
+  if (hashIdx !== -1) return trimmed.slice(hashIdx + 1).trim()
+  return trimmed
+}
+
+const NAME_RE = /^[\p{L}][\p{L}\s.'-]{1,99}$/u
+const HAS_LETTER_RE = /\p{L}/u
+
+function localIsoDate(offsetYears = 0) {
+  const d = new Date()
+  d.setFullYear(d.getFullYear() + offsetYears)
+  const y = d.getFullYear()
+  const m = String(d.getMonth() + 1).padStart(2, '0')
+  const day = String(d.getDate()).padStart(2, '0')
+  return `${y}-${m}-${day}`
+}
+
+function validateWeddingForm(form) {
+  const errors = {}
+  const bride = (form.brideName || '').trim()
+  const groom = (form.groomName || '').trim()
+  const relationship = (form.relationship || '').trim()
+  if (!NAME_RE.test(bride))
+    errors.brideName = "Enter a valid bride's name (letters only, at least 2 characters)."
+  if (!NAME_RE.test(groom))
+    errors.groomName = "Enter a valid groom's name (letters only, at least 2 characters)."
+  if (relationship.length < 2 || !HAS_LETTER_RE.test(relationship))
+    errors.relationship = 'Enter a valid relationship (e.g., Sister, Father, Friend, Self).'
+  if (!['bride', 'groom', 'joint'].includes(form.side)) errors.side = 'Select a family side.'
+  if (form.date) {
+    const today = new Date()
+    today.setHours(0, 0, 0, 0)
+    const selected = new Date(form.date + 'T00:00:00')
+    const maxDate = new Date(today)
+    maxDate.setFullYear(today.getFullYear() + 10)
+    if (Number.isNaN(selected.getTime())) {
+      errors.date = 'Choose a valid wedding date.'
+    } else if (selected < today) {
+      errors.date = 'Wedding date cannot be in the past.'
+    } else if (selected > maxDate) {
+      errors.date = 'Choose a date within the next 10 years.'
+    }
+  }
+  if (form.venue?.trim() && (form.venue.trim().length < 2 || !HAS_LETTER_RE.test(form.venue))) {
+    errors.venue = 'Enter a real venue name (not only numbers or symbols).'
+  }
+  if (form.hashtag?.trim()) {
+    const tag = form.hashtag.trim()
+    if (!/^#?[A-Za-z][A-Za-z0-9_]{1,78}$/.test(tag)) {
+      errors.hashtag =
+        'Hashtag must start with a letter and contain no spaces (e.g., #PriyaWedsRahul).'
+    }
+  }
+  if (
+    form.estimatedBudgetPaise != null &&
+    (!Number.isFinite(form.estimatedBudgetPaise) || form.estimatedBudgetPaise < 0)
+  ) {
+    errors.estimatedBudgetPaise = 'Enter a valid non-negative budget amount.'
+  }
+  return errors
+}
+
 export function Entry() {
   const { profile, logout } = useSession()
   const path = useLocation().pathname
@@ -133,6 +198,8 @@ export function Entry() {
 export function Join() {
   const { profile, loading, call, logout } = useSession()
   const [token] = useState(() => window.location.hash.slice(1))
+  const [guestInput, setGuestInput] = useState('')
+  const [guestError, setGuestError] = useState('')
   const [notice, setNotice] = useState(''),
     [busy, wait] = useState(false)
   const request = useRequest(),
@@ -226,23 +293,82 @@ export function Join() {
           <Link to="/">
             <BrandMark size={26} />
           </Link>
+          <Link
+            to="/login"
+            className="text-sm font-semibold text-on-surface-variant hover:text-on-surface"
+          >
+            Organizer Sign In
+          </Link>
         </div>
       </header>
       <main className="mx-auto max-w-lg space-y-6 px-6 py-12">
         <Link
-          to="/weddings"
+          to={profile ? '/weddings' : '/'}
           className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
         >
           <ArrowLeft className="size-4" aria-hidden="true" />
-          My Weddings
+          {profile ? 'My Weddings' : 'Back Home'}
         </Link>
-        <div className="space-y-3 rounded-xl border border-outline-variant bg-surface-container-lowest p-7">
-          <h1 className="font-headline text-4xl font-semibold text-on-surface">Join Wedding</h1>
-          <p className="text-sm leading-[22px] text-on-surface-variant">
-            Open the personal organizer invitation from your wedding owner or co-owner. Sign in
-            using the invited email address to join the team.
+
+        <section className="space-y-4 rounded-xl border border-outline-variant bg-surface-container-lowest p-7">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">
+              No Login Required
+            </p>
+            <h1 className="mt-1 font-headline text-4xl font-semibold text-on-surface">
+              Join a Wedding as a Guest
+            </h1>
+            <p className="mt-2 text-sm leading-[22px] text-on-surface-variant">
+              Invited guests never need an account. Paste your personalized invitation link or code
+              from WhatsApp to view ceremonies and RSVP directly.
+            </p>
+          </div>
+          <form
+            className="space-y-3"
+            onSubmit={(e) => {
+              e.preventDefault()
+              const extracted = extractGuestToken(guestInput)
+              if (extracted.length < 16) {
+                setGuestError('Paste your full invitation link or code shared by the family.')
+                return
+              }
+              setGuestError('')
+              window.location.href = '/guest#' + extracted
+            }}
+          >
+            <label className="block text-xs font-semibold text-on-surface">
+              Invitation Link or Code
+              <input
+                type="text"
+                placeholder="Paste link (e.g., .../guest#abc123) or code"
+                className="field"
+                value={guestInput}
+                onChange={(e) => {
+                  setGuestInput(e.target.value)
+                  if (guestError) setGuestError('')
+                }}
+              />
+            </label>
+            {guestError && (
+              <p role="alert" className="text-xs font-medium text-error">
+                {guestError}
+              </p>
+            )}
+            <Button type="submit" className="w-full">
+              Open My Invitation
+            </Button>
+          </form>
+        </section>
+
+        <section className="space-y-2 rounded-xl border border-outline-variant bg-surface-container-low p-6">
+          <h2 className="font-sans text-sm font-semibold text-on-surface">
+            Joining as a Family Organizer?
+          </h2>
+          <p className="text-xs leading-[18px] text-on-surface-variant">
+            Open the private organizer invitation link sent by the wedding owner or co-owner. Only
+            organizers need to sign in with the invited email address.
           </p>
-        </div>
+        </section>
       </main>
     </div>
   )
@@ -296,6 +422,7 @@ function Form({ initial }) {
     navigate = useNavigate()
   const { call } = useSession()
   const [form, set] = useState(initial?.form || {})
+  const [errors, setErrors] = useState({})
   const [photo, pick] = useState(null)
   const [status, notify] = useState(initial ? 'Draft restored' : '')
   const [busy, wait] = useState(false)
@@ -324,11 +451,14 @@ function Form({ initial }) {
   function update(k, value) {
     const next = { ...form, [k]: value }
     set(next)
+    if (errors[k]) {
+      setErrors((prev) => ({ ...prev, [k]: undefined }))
+    }
     notify('Saving…')
     clearTimeout(timer.current)
     timer.current = setTimeout(() => save(next).catch((e) => notify(e.message)), 450)
   }
-  function field(k, label, required = false, type = 'text') {
+  function field(k, label, required = false, type = 'text', extra = {}) {
     return (
       <label className="text-xs font-semibold text-on-surface">
         {label}
@@ -339,12 +469,24 @@ function Form({ initial }) {
           maxLength={k === 'hashtag' ? 80 : 100}
           value={form[k] ?? ''}
           onChange={(e) => update(k, e.target.value)}
+          {...extra}
         />
+        {errors[k] && (
+          <span role="alert" className="mt-1 block font-normal text-error">
+            {errors[k]}
+          </span>
+        )}
       </label>
     )
   }
   async function submit(e) {
     e.preventDefault()
+    const nextErrors = validateWeddingForm(form)
+    setErrors(nextErrors)
+    if (Object.keys(nextErrors).length > 0) {
+      notify('Please fix the highlighted details before creating your wedding.')
+      return
+    }
     wait(true)
     clearTimeout(timer.current)
     try {
@@ -411,11 +553,19 @@ function Form({ initial }) {
             <option value="groom">Groom</option>
             <option value="joint">Joint</option>
           </select>
+          {errors.side && (
+            <span role="alert" className="mt-1 block font-normal text-error">
+              {errors.side}
+            </span>
+          )}
         </label>
         <h2 className="mt-2 border-t border-outline-variant pt-5 font-headline text-2xl font-semibold text-on-surface sm:col-span-2">
           Optional details
         </h2>
-        {field('date', 'Wedding date', false, 'date')}
+        {field('date', 'Wedding date', false, 'date', {
+          min: localIsoDate(0),
+          max: localIsoDate(10),
+        })}
         {field('venue', 'Venue')}
         {field('hashtag', 'Wedding hashtag')}
         <label className="text-xs font-semibold text-on-surface">
@@ -438,6 +588,11 @@ function Form({ initial }) {
               )
             }
           />
+          {errors.estimatedBudgetPaise && (
+            <span role="alert" className="mt-1 block font-normal text-error">
+              {errors.estimatedBudgetPaise}
+            </span>
+          )}
         </label>
         <label className="text-xs font-semibold text-on-surface sm:col-span-2">
           Wedding photograph

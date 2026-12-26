@@ -15,7 +15,7 @@ export function isOrganizerVerified(profile) {
 export function destination(profile) {
   if (!isOrganizerVerified(profile)) return '/verify-email'
   const ids = profile.weddingIds
-  return ids.length === 0 ? '/onboarding' : ids.length === 1 ? '/weddings/' + ids[0] : '/weddings'
+  return ids.length === 0 ? '/' : ids.length === 1 ? '/weddings/' + ids[0] : '/weddings'
 }
 
 export function SessionProvider({ children }) {
