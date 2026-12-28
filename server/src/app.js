@@ -29,6 +29,7 @@ export function createApp({
   else if (config.NODE_ENV === 'production') app.set('trust proxy', 1)
   app.locals.database = database
   app.locals.storage = storage
+  app.locals.logger = logger
   app.locals.clientOrigin = config.CLIENT_ORIGIN
   app.use(requestLogger(logger))
   app.use(helmet())

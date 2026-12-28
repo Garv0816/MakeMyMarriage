@@ -39,12 +39,15 @@ export function authenticate(provider) {
     const token = /^Bearer (\S+)$/i.exec(req.get('authorization') || '')?.[1]
     const invalid = () => new ApiError(401, 'INVALID_SESSION', 'Please sign in again.')
     if (!token) throw invalid()
+    let phase = 'init'
     try {
       const auth = provider()
+      phase = 'verify'
       const claims = await auth.verifyIdToken(token, true)
       if (typeof claims?.uid !== 'string' || !claims.uid) throw invalid()
       const method = claims.firebase?.sign_in_provider
       if (!['google.com', 'phone', 'password'].includes(method)) throw invalid()
+      phase = 'getUser'
       const user = await auth.getUser(claims.uid)
       if (user.disabled || !user.providerData?.some((p) => p.providerId === method)) throw invalid()
       req.identity = {
@@ -69,6 +72,15 @@ export function authenticate(provider) {
         ].includes(e?.code)
       )
         throw invalid()
+      req.app.locals.logger?.error(
+        {
+          requestId: req.id,
+          phase,
+          errorName: e?.name || null,
+          errorCode: e?.code || null,
+        },
+        'Firebase Auth verification failed',
+      )
       throw new ApiError(503, 'AUTH_UNAVAILABLE', 'Cannot verify sign-in right now.')
     }
     next()
