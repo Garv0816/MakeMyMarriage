@@ -313,14 +313,15 @@ export function Join() {
         <section className="space-y-4 rounded-xl border border-outline-variant bg-surface-container-lowest p-7">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">
-              No Login Required
+              {profile ? 'Attend Another Wedding' : 'No Login Required'}
             </p>
             <h1 className="mt-1 font-headline text-4xl font-semibold text-on-surface">
               Join a Wedding as a Guest
             </h1>
             <p className="mt-2 text-sm leading-[22px] text-on-surface-variant">
-              Invited guests never need an account. Paste your personalized invitation link or code
-              from WhatsApp to view ceremonies and RSVP directly.
+              {profile
+                ? 'Paste an invitation link from another family to view their ceremonies and RSVP as a guest. Links for weddings you organize open in read-only preview mode.'
+                : 'Invited guests never need an account. Paste your personalized invitation link or code from WhatsApp to view ceremonies and RSVP directly.'}
             </p>
           </div>
           <form

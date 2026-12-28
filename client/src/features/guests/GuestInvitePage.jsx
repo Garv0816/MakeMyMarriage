@@ -1,10 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
 import {
   ArrowLeft,
   BookOpen,
   CalendarHeart,
   CheckCircle2,
   ClipboardCheck,
+  Home,
   Lock,
   Mail,
   MapPin,
@@ -18,6 +20,16 @@ import { Notice, formatDate, formatTime, useBottomBannerOffset } from '../planni
 import { getTemplate, monogramOf } from './themes'
 
 const SESSION_KEY = 'mmm-guest-session'
+const ORGANIZER_WEDDINGS_KEY = 'mmm-organizer-weddings'
+function readOrganizerWeddings() {
+  try {
+    const raw = localStorage.getItem(ORGANIZER_WEDDINGS_KEY)
+    const parsed = raw ? JSON.parse(raw) : []
+    return Array.isArray(parsed) ? parsed.map(String) : []
+  } catch {
+    return []
+  }
+}
 const mealOptions = [
   { key: 'vegetarian', label: 'Vegetarian' },
   { key: 'jain', label: 'Jain' },
@@ -78,6 +90,7 @@ function rsvpBadge(rsvp) {
 
 export default function GuestInvitePage() {
   const bannerOffset = useBottomBannerOffset()
+  const [organizerWeddings, setOrganizerWeddings] = useState(() => readOrganizerWeddings())
   const [linkToken, setLinkToken] = useState(() => window.location.hash.slice(1))
   const [sessionToken, setSessionToken] = useState(() =>
     window.location.hash.slice(1) ? null : loadStoredSession()?.guestSessionToken || null,
@@ -305,7 +318,26 @@ export default function GuestInvitePage() {
     }
   }
 
+  useEffect(() => {
+    const onStorage = (e) => {
+      if (e.key === ORGANIZER_WEDDINGS_KEY || e.key === null) {
+        setOrganizerWeddings(readOrganizerWeddings())
+      }
+    }
+    window.addEventListener('storage', onStorage)
+    return () => window.removeEventListener('storage', onStorage)
+  }, [])
+
+  const isOwnWedding = Boolean(invite?.weddingId && organizerWeddings.includes(invite.weddingId))
+
   async function confirmRsvp() {
+    if (isOwnWedding) {
+      setRsvpNotice({
+        tone: 'error',
+        text: 'You organize this wedding — submitting a guest RSVP for your own wedding is disabled.',
+      })
+      return
+    }
     if (!invite || !sessionToken) return
     setSavingRsvp(true)
     setRsvpNotice(null)
@@ -369,6 +401,13 @@ export default function GuestInvitePage() {
 
   async function submitWish(e) {
     e.preventDefault()
+    if (isOwnWedding) {
+      setWishNotice({
+        tone: 'error',
+        text: 'You organize this wedding — posting guestbook blessings as a guest in your own wedding is disabled.',
+      })
+      return
+    }
     if (!wishText.trim() || !sessionToken) return
     setWishBusy(true)
     setWishNotice(null)
@@ -440,7 +479,18 @@ export default function GuestInvitePage() {
               Open Invitation
             </Button>
           </form>
-          <BrandMark size={22} className="justify-center opacity-80" />
+          <Link to="/" className="inline-flex justify-center">
+            <BrandMark size={22} className="justify-center opacity-80" />
+          </Link>
+          <div>
+            <Link
+              to="/"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:underline"
+            >
+              <Home className="size-3.5" aria-hidden="true" />
+              Back to Home
+            </Link>
+          </div>
         </div>
       </main>
     )
@@ -450,7 +500,9 @@ export default function GuestInvitePage() {
     return (
       <main className="grid min-h-dvh place-items-center bg-surface px-6 py-12">
         <div className="w-full max-w-md space-y-5 rounded-2xl border border-outline-variant bg-surface-container-lowest p-8 text-center">
-          <BrandMark size={28} className="justify-center" />
+          <Link to="/" className="inline-flex justify-center">
+            <BrandMark size={28} className="justify-center" />
+          </Link>
           <h1 className="font-headline text-3xl font-semibold text-on-surface">
             Invitation Unavailable
           </h1>
@@ -458,6 +510,21 @@ export default function GuestInvitePage() {
             {errorText ||
               'Open the personalized wedding link shared with you on WhatsApp to view your ceremonies and confirm your RSVP.'}
           </p>
+          <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+            <Link
+              to="/"
+              className="inline-flex min-h-10 items-center gap-1.5 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-on-primary transition-colors hover:bg-primary-hover"
+            >
+              <Home className="size-4" aria-hidden="true" />
+              Back to Home
+            </Link>
+            <Link
+              to="/join"
+              className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-outline-variant bg-surface-container-lowest px-4 py-2 text-sm font-semibold text-on-surface transition-colors hover:bg-surface-container-low"
+            >
+              Enter Another Code
+            </Link>
+          </div>
         </div>
       </main>
     )
@@ -475,6 +542,31 @@ export default function GuestInvitePage() {
       style={{ paddingBottom: 112 + bannerOffset }}
     >
       <div className="mx-auto max-w-md">
+        <div className="flex items-center justify-between border-b border-outline-variant/60 bg-surface/90 px-4 py-2.5 backdrop-blur-sm">
+          <Link to="/" aria-label="MakeMyMarriage Home">
+            <BrandMark size={20} />
+          </Link>
+          <Link
+            to="/"
+            className="inline-flex min-h-8 items-center gap-1.5 rounded-lg border border-outline-variant bg-surface-container-lowest px-3 py-1 text-xs font-semibold text-on-surface-variant transition-colors hover:bg-surface-container-low hover:text-on-surface"
+          >
+            <Home className="size-3.5" aria-hidden="true" />
+            Home
+          </Link>
+        </div>
+        {isOwnWedding && (
+          <div
+            role="status"
+            className="border-b border-terracotta/40 bg-terracotta-container px-4 py-3 text-xs leading-relaxed text-on-terracotta-container"
+          >
+            <strong className="font-semibold">Organizer preview mode:</strong> You organize this
+            wedding, so you cannot submit a guest RSVP or blessing for it. Open another family’s
+            invitation link to attend their wedding as a guest.{' '}
+            <Link to={`/weddings/${invite.weddingId}`} className="font-semibold underline">
+              Manage This Wedding
+            </Link>
+          </div>
+        )}
         {(tab === 'invite' || tab === 'events') && (
           <>
             {tab === 'invite' && (
@@ -850,11 +942,15 @@ export default function GuestInvitePage() {
 
                     <Button
                       type="button"
-                      disabled={savingRsvp}
+                      disabled={savingRsvp || isOwnWedding}
                       onClick={confirmRsvp}
                       className="min-h-12 w-full"
                     >
-                      {savingRsvp ? 'Saving your RSVP…' : 'Confirm RSVP'}
+                      {isOwnWedding
+                        ? 'RSVP Disabled for Your Own Wedding'
+                        : savingRsvp
+                          ? 'Saving your RSVP…'
+                          : 'Confirm RSVP'}
                     </Button>
                   </>
                 )}
@@ -881,16 +977,29 @@ export default function GuestInvitePage() {
               <textarea
                 rows={3}
                 required
+                disabled={isOwnWedding}
                 maxLength={1000}
-                placeholder="Write your blessings or message…"
+                placeholder={
+                  isOwnWedding
+                    ? 'Blessings are disabled for your own wedding'
+                    : 'Write your blessings or message…'
+                }
                 className="field mt-0 resize-y"
                 value={wishText}
                 onChange={(e) => setWishText(e.target.value)}
               />
               {wishNotice && <Notice tone={wishNotice.tone} text={wishNotice.text} />}
-              <Button type="submit" disabled={wishBusy || !wishText.trim()} className="w-full">
+              <Button
+                type="submit"
+                disabled={wishBusy || isOwnWedding || !wishText.trim()}
+                className="w-full"
+              >
                 <Send className="size-4" aria-hidden="true" />
-                {wishBusy ? 'Sending…' : 'Share Blessing'}
+                {isOwnWedding
+                  ? 'Disabled for Your Own Wedding'
+                  : wishBusy
+                    ? 'Sending…'
+                    : 'Share Blessing'}
               </Button>
             </form>
 

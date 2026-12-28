@@ -8,6 +8,19 @@ import { Navigate, Outlet } from 'react-router-dom'
 import { Button } from '@/components/ui/button'
 
 const Session = createContext(null)
+const ORGANIZER_WEDDINGS_KEY = 'mmm-organizer-weddings'
+function setOrganizerWeddings(weddingIds) {
+  try {
+    localStorage.removeItem('mmm-organizer-active')
+    if (Array.isArray(weddingIds)) {
+      localStorage.setItem(ORGANIZER_WEDDINGS_KEY, JSON.stringify(weddingIds.map(String)))
+    } else {
+      localStorage.removeItem(ORGANIZER_WEDDINGS_KEY)
+    }
+  } catch {
+    // ignore storage errors
+  }
+}
 export const useSession = () => useContext(Session)
 export function isOrganizerVerified(profile) {
   return Boolean(profile?.organizerVerified ?? (profile?.emailVerified || profile?.phoneVerified))
@@ -28,6 +41,7 @@ export function SessionProvider({ children }) {
     dispatch(api.util.resetApiState())
     try {
       await signOut(auth)
+      setOrganizerWeddings(null)
       set({})
     } catch {
       set({ error: 'Sign-out failed. Retry before leaving this device.' })
@@ -39,7 +53,10 @@ export function SessionProvider({ children }) {
       const user = auth.currentUser
       try {
         const data = await request({ method, body, revision, uid: user.uid }).unwrap()
-        if (auth.currentUser === user && data) set({ profile: data, user })
+        if (auth.currentUser === user && data) {
+          setOrganizerWeddings(data.weddingIds || [])
+          set({ profile: data, user })
+        }
         return data
       } catch (error) {
         if (
@@ -62,6 +79,7 @@ export function SessionProvider({ children }) {
       if (!active) return
       dispatch(api.util.resetApiState())
       if (!user) {
+        setOrganizerWeddings(null)
         set({})
         return
       }

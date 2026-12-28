@@ -41,6 +41,7 @@ const GuestsPanel = lazy(() => import('../guests/GuestsPanel'))
 const InvitationsPanel = lazy(() => import('../guests/InvitationsPanel'))
 const BudgetPanel = lazy(() => import('../finance/BudgetPanel'))
 const GiftsPanel = lazy(() => import('../finance/GiftsPanel'))
+const VaultPanel = lazy(() => import('../vault/VaultPanel'))
 
 const icons = {
   overview: LayoutDashboard,
@@ -581,6 +582,7 @@ function Workspace({ id, section }) {
               'invitations',
               'finance',
               'gifts',
+              'vault',
             ].includes(section) ? (
             <Suspense
               fallback={
@@ -607,8 +609,10 @@ function Workspace({ id, section }) {
                 <InvitationsPanel d={d} refresh={refresh} />
               ) : section === 'finance' ? (
                 <BudgetPanel d={d} refresh={refresh} />
-              ) : (
+              ) : section === 'gifts' ? (
                 <GiftsPanel d={d} />
+              ) : (
+                <VaultPanel d={d} refresh={refresh} />
               )}
             </Suspense>
           ) : (

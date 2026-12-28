@@ -238,6 +238,7 @@ export async function recipient(req, row, party, session) {
     { eventId: 1, response: 1, attendees: 1, meals: 1, revision: 1 },
   )
   return {
+    weddingId: String(req.wedding._id),
     greeting: party.displayName,
     uploadsEnabled: row.uploadsEnabled !== false,
     size: party.size,
